@@ -6,6 +6,7 @@ from homeassistant.components import frontend
 from homeassistant.components.http import StaticPathConfig
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
+from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers.start import async_at_started
 
 from .const import (
@@ -19,6 +20,9 @@ from .const import (
 from .coordinator import SpotSteerCoordinator
 
 _LOGGER: logging.Logger = logging.getLogger(__package__)
+
+# Set up from the UI only; async_setup exists just to serve the card.
+CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
 
 
 async def async_setup(hass: HomeAssistant, config: dict) -> bool:
