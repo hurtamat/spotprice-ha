@@ -2,6 +2,8 @@ name: Validate
 
 on:
   pull_request:
+  # A Run workflow button, for when GitHub disables the workflow after 60 idle days.
+  workflow_dispatch:
   push:
     branches: [main, dev]
   schedule:
