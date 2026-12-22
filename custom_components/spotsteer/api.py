@@ -23,10 +23,6 @@ class SpotSteerApiError(Exception):
     """Raised when the backend cannot be reached or answers with an error."""
 
 
-class SpotSteerAuthError(SpotSteerApiError):
-    """Raised when the backend rejects the API key."""
-
-
 class SpotSteerApiClient:
     """Thin wrapper over POST /api/homeassistant/schedule.
 
@@ -34,12 +30,9 @@ class SpotSteerApiClient:
     curve together.
     """
 
-    def __init__(
-        self, session: aiohttp.ClientSession, base_url: str, api_key: str | None
-    ) -> None:
+    def __init__(self, session: aiohttp.ClientSession, base_url: str) -> None:
         self._session = session
         self._base_url = base_url.rstrip("/")
-        self._api_key = api_key
 
     async def async_get_schedule(
         self,
@@ -80,10 +73,6 @@ class SpotSteerApiClient:
         try:
             async with asyncio.timeout(API_TIMEOUT_SECONDS):
                 response = await self._session.get(url)
-                if response.status in (401, 403):
-                    raise SpotSteerAuthError(
-                        f"Backend rejected the request ({response.status})"
-                    )
                 if response.status >= 400:
                     raise SpotSteerApiError(f"{url} returned {response.status}")
                 return await response.json()
@@ -112,18 +101,11 @@ class SpotSteerApiClient:
     async def _async_post(self, path: str, payload: dict[str, Any]) -> dict[str, Any]:
         """POST JSON and return the parsed body, or raise SpotSteerApiError."""
         url = f"{self._base_url}{path}"
-        headers = {"Content-Type": "application/json"}
-        if self._api_key:
-            headers["X-Api-Key"] = self._api_key
 
         try:
             async with asyncio.timeout(API_TIMEOUT_SECONDS):
-                response = await self._session.post(url, json=payload, headers=headers)
+                response = await self._session.post(url, json=payload)
 
-                if response.status in (401, 403):
-                    raise SpotSteerAuthError(
-                        f"Backend rejected the API key ({response.status})"
-                    )
                 if response.status >= 400:
                     body = await response.text()
                     raise SpotSteerApiError(

@@ -5,7 +5,7 @@ from homeassistant.const import __version__ as HA_VERSION
 
 NAME = "SpotSteer"
 DOMAIN = "spotsteer"
-VERSION = "0.2.0"
+VERSION = "0.2.1"
 ISSUE_URL = "https://github.com/hurtamat/spotprice-ha/issues"
 
 # Icons

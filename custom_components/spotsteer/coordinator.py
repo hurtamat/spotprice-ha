@@ -14,13 +14,12 @@ import logging
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import SERVICE_TURN_OFF, SERVICE_TURN_ON, STATE_ON
 from homeassistant.core import HomeAssistant
-from homeassistant.exceptions import ConfigEntryAuthFailed
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.event import async_track_utc_time_change
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 from homeassistant.util import dt as dt_util
 
-from .api import SpotSteerApiClient, SpotSteerApiError, SpotSteerAuthError
+from .api import SpotSteerApiClient, SpotSteerApiError
 from .const import (
     CONF_BASE_URL,
     CONF_CONTROLLED_SWITCH,
@@ -124,10 +123,7 @@ class SpotSteerCoordinator(DataUpdateCoordinator[SpotSteerPlan]):
         self.controlled_switch: str | None = (
             get_parameter(config_entry, CONF_CONTROLLED_SWITCH, "") or None
         )
-        # No API key yet; rate limiting instead. The client still handles a 401/403.
-        self.client = SpotSteerApiClient(
-            async_get_clientsession(hass), self.base_url, None
-        )
+        self.client = SpotSteerApiClient(async_get_clientsession(hass), self.base_url)
 
         # Task settings, owned by the config entities and restored by them on
         # startup. These are the schedule request's own fields.
@@ -177,9 +173,6 @@ class SpotSteerCoordinator(DataUpdateCoordinator[SpotSteerPlan]):
                 unavailable_from=self._to_utc_time(self._unavailable_from, anchor_date),
                 unavailable_to=self._to_utc_time(self._unavailable_to, anchor_date),
             )
-        except SpotSteerAuthError as err:
-            # Sends the user to the reconfigure flow rather than retrying forever.
-            raise ConfigEntryAuthFailed(str(err)) from err
         except SpotSteerApiError as err:
             raise UpdateFailed(str(err)) from err
 

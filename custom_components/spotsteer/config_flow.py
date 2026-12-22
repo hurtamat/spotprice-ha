@@ -128,7 +128,7 @@ class SpotSteerFlowMixin:
 
     async def _async_load_zones(self, base_url: str) -> None:
         """Fetch the zone list. Raises SpotSteerApiError, which doubles as the reachability check."""
-        client = SpotSteerApiClient(async_get_clientsession(self.hass), base_url, None)
+        client = SpotSteerApiClient(async_get_clientsession(self.hass), base_url)
         self._zones = {
             zone["code"]: zone.get("name", zone["code"])
             for zone in await client.async_get_zones()
