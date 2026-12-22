@@ -1,6 +1,5 @@
 """Switch platform for SpotSteer."""
 
-import logging
 from typing import Any
 
 from homeassistant.components.switch import SwitchEntity
@@ -18,8 +17,6 @@ from .const import (
 )
 from .coordinator import SpotSteerCoordinator
 from .entity import SpotSteerEntity
-
-_LOGGER = logging.getLogger(__name__)
 
 
 async def async_setup_entry(hass: HomeAssistant, entry, async_add_devices) -> None:

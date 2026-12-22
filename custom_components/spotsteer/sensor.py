@@ -1,7 +1,6 @@
 """Sensor platform for SpotSteer."""
 
 from datetime import datetime
-import logging
 
 from homeassistant.components.sensor import (
     SensorDeviceClass,
@@ -24,8 +23,6 @@ from .const import (
 )
 from .coordinator import SpotSteerCoordinator
 from .entity import SpotSteerCoordinatorEntity
-
-_LOGGER = logging.getLogger(__name__)
 
 
 async def async_setup_entry(hass: HomeAssistant, entry, async_add_devices) -> None:

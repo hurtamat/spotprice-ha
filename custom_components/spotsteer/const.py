@@ -48,7 +48,7 @@ CONF_ZONE_CODE = "zone_code"
 # Optional: an entity SpotSteer switches directly, so no automation is needed.
 CONF_CONTROLLED_SWITCH = "controlled_switch"
 
-# Price levels, mirroring the backend PriceQuantile enum (0/1/2).
+# Price levels, mirroring the backend PriceColor enum (0/1/2).
 PRICE_LEVELS = ["green", "yellow", "red"]
 
 # The bundled Lovelace card, shipped inside the integration so HACS carries it.

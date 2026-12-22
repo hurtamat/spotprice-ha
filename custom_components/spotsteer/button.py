@@ -1,15 +1,11 @@
 """Button platform for SpotSteer."""
 
-import logging
-
 from homeassistant.components.button import ButtonEntity
 from homeassistant.core import HomeAssistant
 
 from .const import BUTTON, DOMAIN, ENTITY_KEY_REFRESH_BUTTON, ICON_REFRESH
 from .coordinator import SpotSteerCoordinator
 from .entity import SpotSteerEntity
-
-_LOGGER = logging.getLogger(__name__)
 
 
 async def async_setup_entry(hass: HomeAssistant, entry, async_add_devices) -> None:

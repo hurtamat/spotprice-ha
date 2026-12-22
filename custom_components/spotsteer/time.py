@@ -1,13 +1,8 @@
-"""Time platform for SpotSteer.
-
-Replaces the 96-option select the upstream integration used for its completion
-time; Home Assistant has had a native time entity since 2023.4.
-"""
+"""Time platform for SpotSteer: the deadline and the do-not-run window."""
 
 from __future__ import annotations
 
 from datetime import time as dt_time
-import logging
 
 from homeassistant.components.time import TimeEntity
 from homeassistant.core import HomeAssistant, State
@@ -27,8 +22,6 @@ from .const import (
 )
 from .coordinator import SpotSteerCoordinator
 from .entity import SpotSteerEntity
-
-_LOGGER = logging.getLogger(__name__)
 
 
 async def async_setup_entry(hass: HomeAssistant, entry, async_add_devices) -> None:

@@ -1,15 +1,11 @@
 """Base entity classes for SpotSteer."""
 
-import logging
-
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.helpers.entity import Entity
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from .const import DOMAIN, ICON, NAME, VERSION
 from .coordinator import SpotSteerCoordinator
-
-_LOGGER = logging.getLogger(__name__)
 
 
 class SpotSteerEntityBase:
@@ -36,7 +32,7 @@ class SpotSteerEntityBase:
         return {
             "identifiers": {(DOMAIN, self.config_entry.entry_id)},
             "name": self.config_entry.title,
-            "model": VERSION,
+            "sw_version": VERSION,
             "manufacturer": NAME,
         }
 

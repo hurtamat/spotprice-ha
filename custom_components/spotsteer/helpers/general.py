@@ -1,6 +1,5 @@
 """General helpers."""
 
-import logging
 from typing import Any
 
 from homeassistant.config_entries import ConfigEntry
@@ -10,8 +9,6 @@ from homeassistant.helpers.device_registry import async_entries_for_config_entry
 from homeassistant.helpers.device_registry import async_get as async_device_registry_get
 
 from ..const import DOMAIN, NAME
-
-_LOGGER = logging.getLogger(__name__)
 
 
 def get_parameter(config_entry: ConfigEntry, parameter: str, default_val: Any = None):

@@ -1,15 +1,11 @@
 """Binary sensor platform for SpotSteer."""
 
-import logging
-
 from homeassistant.components.binary_sensor import BinarySensorEntity
 from homeassistant.core import HomeAssistant
 
 from .const import BINARY_SENSOR, DOMAIN, ENTITY_KEY_RUNNING
 from .coordinator import SpotSteerCoordinator
 from .entity import SpotSteerCoordinatorEntity
-
-_LOGGER = logging.getLogger(__name__)
 
 
 async def async_setup_entry(hass: HomeAssistant, entry, async_add_devices) -> None:

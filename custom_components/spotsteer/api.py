@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import asyncio
 from datetime import datetime, time as dt_time
-import logging
 from typing import Any
 
 import aiohttp
@@ -15,8 +14,6 @@ from .const import (
     ZONE_RESOLVE_PATH,
     ZONES_PATH,
 )
-
-_LOGGER = logging.getLogger(__name__)
 
 
 class SpotSteerApiError(Exception):

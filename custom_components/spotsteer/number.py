@@ -1,7 +1,5 @@
 """Number platform for SpotSteer."""
 
-import logging
-
 from homeassistant.components.number import NumberExtraStoredData, RestoreNumber
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity import EntityCategory
@@ -15,8 +13,6 @@ from .const import (
 )
 from .coordinator import SpotSteerCoordinator
 from .entity import SpotSteerEntity
-
-_LOGGER = logging.getLogger(__name__)
 
 
 async def async_setup_entry(hass: HomeAssistant, entry, async_add_devices) -> None:

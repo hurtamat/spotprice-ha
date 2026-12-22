@@ -80,7 +80,6 @@ class SpotSteerPlan:
     # Raw, for the price sensor's attribute; slots is the same data parsed.
     curve: list[dict] = field(default_factory=list)
     slots: list[CurveSlot] = field(default_factory=list)
-    fetched_at: datetime | None = None
 
     def slot_at(self, moment: datetime) -> CurveSlot | None:
         """The curve slot covering moment, if any."""
@@ -111,7 +110,6 @@ class SpotSteerCoordinator(DataUpdateCoordinator[SpotSteerPlan]):
             update_interval=None,
         )
         self.config_entry = config_entry
-        self.platforms: list[str] = []
         self.listeners: list = []
 
         # Connection settings, from the config flow.
@@ -258,7 +256,6 @@ class SpotSteerCoordinator(DataUpdateCoordinator[SpotSteerPlan]):
             blocks=sorted(blocks, key=lambda b: b.start_utc),
             curve=curve,
             slots=sorted(slots, key=lambda s: s.start_utc),
-            fetched_at=dt_util.utcnow(),
         )
 
     async def _async_scheduled_refresh(self, date_time: datetime | None = None) -> None:
@@ -353,10 +350,3 @@ class SpotSteerCoordinator(DataUpdateCoordinator[SpotSteerPlan]):
         if not self.enabled or self.data is None:
             return False
         return self.data.block_at(dt_util.utcnow()) is not None
-
-    @property
-    def plan_age(self) -> timedelta | None:
-        """How long ago the plan was fetched."""
-        if self.data is None or self.data.fetched_at is None:
-            return None
-        return dt_util.utcnow() - self.data.fetched_at
